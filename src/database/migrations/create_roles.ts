@@ -7,7 +7,8 @@ export const up = async () => {
         slug VARCHAR(100) UNIQUE NOT NULL,
         is_active TINYINT(1) DEFAULT 1,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        deleted_at DATETIME DEFAULT NULL
         )`);
   console.log("Table roles created");
 };

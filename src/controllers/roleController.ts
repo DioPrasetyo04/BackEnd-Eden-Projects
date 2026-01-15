@@ -1,4 +1,4 @@
-import { generateSlug } from "../helpers";
+import { generateSlug } from "../utility/helpers";
 import { RoleRepositories } from "../repositories/RoleRepositories";
 import { createRoleSchema, updateRoleSchema } from "../Schema/roleSchema";
 import { RoleServices } from "../services/RoleServices";
@@ -67,7 +67,7 @@ export const postDataRoles = async (req: Request, res: Response) => {
     if (!parsed.success) {
       return res.status(422).json({
         data: null,
-        message: parsed.error.issues,
+        message: parsed.error.issues.map((issue: any) => issue.message),
         status: 422,
       });
     }
@@ -98,7 +98,7 @@ export const updateDataRoles = async (req: Request, res: Response) => {
   if (!parsed.success) {
       return res.status(422).json({
         data: null,
-        message: parsed.error.issues,
+        message: parsed.error.issues.map((issue: any) => issue.message),
         status: 422,
       });
   }
@@ -130,7 +130,7 @@ export const updateDataRoles = async (req: Request, res: Response) => {
   }
 };
 
-export const deleteDataRoles = async (req: Request, res: Response) => {
+export const softDeleteDataRoles = async (req: Request, res: Response) => {
   const slug = req.params.slug as string;
   try {
     const findDataRoles = await roleServices.findDetailData(slug);
@@ -143,18 +143,19 @@ export const deleteDataRoles = async (req: Request, res: Response) => {
       });
     }
 
-    const deleteData = await roleServices.deleteData(slug);
+    const softDeleteData = await roleServices.softDeleteData(slug);
     
-    if(!deleteData) {
+    if(!softDeleteData) {
        return res.status(500).json({
         data: null,
-        message: "Failed to delete data",
+        message: "Failed to soft delete data",
         status: 500,
       });
     }
 
     return res.status(200).json({
-      message: "Success Delete Data Roles",
+      data: softDeleteData,
+      message: "Success Soft Delete Data Roles",
       status: 200,
     });
   } catch (error) {
@@ -165,3 +166,78 @@ export const deleteDataRoles = async (req: Request, res: Response) => {
     });
   }
 };
+
+export const updateSoftDeleteDataRoles = async (req: Request, res: Response) => {
+  const slug = req.params.slug as string;
+  try {
+    const findDataRoles = await roleServices.findDetailData(slug);
+    
+    if (!findDataRoles) {
+      return res.status(404).json({
+        data: null,
+        message: "Data not found",
+        status: 404,
+      });
+    }
+
+    const updateSoftDeleteData = await roleServices.updateSoftDeleteData(slug);
+    
+    if(!updateSoftDeleteData) {
+       return res.status(500).json({
+        data: null,
+        message: "Failed to update soft delete data",
+        status: 500,
+      });
+    }
+
+    return res.status(200).json({
+      data: updateSoftDeleteData,
+      message: "Success Restore Data Roles",
+      status: 200,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      data: null,
+      message: error,
+      status: 500,
+    });
+  }
+};
+
+export const hardDeleteDataRoles = async (req: Request, res: Response) => {
+  const slug = req.params.slug as string;
+  try {
+    const findDataRoles = await roleServices.findDetailData(slug);
+    
+    if (!findDataRoles) {
+      return res.status(404).json({
+        data: null,
+        message: "Data not found",
+        status: 404,
+      });
+    }
+
+    const hardDeleteData = await roleServices.hardDeleteData(slug);
+    
+    if(!hardDeleteData) {
+       return res.status(500).json({
+        data: null,
+        message: "Failed to hard delete data",
+        status: 500,
+      });
+    }
+
+    return res.status(200).json({
+      data: hardDeleteData,
+      message: "Success Hard Delete Data Roles",
+      status: 200,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      data: null,
+      message: error,
+      status: 500,
+    });
+  }
+};
+

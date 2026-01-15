@@ -15,6 +15,7 @@ export const up = async () => {
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         is_active TINYINT(1) DEFAULT 1,
+        deleted_at DATETIME DEFAULT NULL,
         foreign key (religion_id) references religions(id) on update cascade on delete cascade
         )`);
   console.log("Table users created");

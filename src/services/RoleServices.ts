@@ -1,4 +1,4 @@
-import { generateSlug } from "../helpers";
+import { generateSlug } from "../utility/helpers";
 import { IRoleRepositories } from "../Interface/IRoleRepositories";
 import { Role } from "../models/Role";
 import { CreateRoleSchema } from "../Schema/roleSchema";
@@ -31,8 +31,16 @@ export class RoleServices {
     return this.roleServices.updateData(slug, data);
   }
 
-  async deleteData(slug: string): Promise<boolean | null> {
-    return this.roleServices.deleteData(slug);
+  async softDeleteData(slug: string): Promise<boolean | null> {
+    return this.roleServices.softdeleteData(slug);
+  }
+
+  async updateSoftDeleteData(slug: string): Promise<boolean | null> {
+    return this.roleServices.updateSoftDeleteData(slug);
+  }
+
+  async hardDeleteData(slug: string): Promise<boolean | null> {
+    return this.roleServices.hardDeleteData(slug);
   }
 
   async findDetailData(slug: string): Promise<Role | null> {

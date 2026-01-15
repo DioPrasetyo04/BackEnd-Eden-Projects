@@ -9,11 +9,10 @@ import { up as createUserRoles } from "./migrations/create_user_roles";
 import { up as createRoles } from "./migrations/create_roles";
 const run = async () => {
   await databaseConfig();
-
-  //   await createReligions();
-  //   await createRoles();
-  await createUsers();
-  await createUserRoles();
+    await createRoles();
+    await createReligions();
+    await createUsers();
+    await createUserRoles();
 
   console.log("Migration completed");
   process.exit(0);

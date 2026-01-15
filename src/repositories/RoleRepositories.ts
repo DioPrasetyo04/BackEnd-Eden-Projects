@@ -4,7 +4,7 @@ import { Role } from "../models/Role";
 
 export class RoleRepositories implements IRoleRepositories {
   async getAll(): Promise<Role[] | null> {
-    const [rows] = await pool.query(`SELECT * FROM roles LIMIT 10`);
+    const [rows] = await pool.query(`SELECT * FROM roles WHERE deleted_at IS NULL`);
     return rows as Role[];
   }
 
@@ -40,8 +40,46 @@ export class RoleRepositories implements IRoleRepositories {
     return updatedRole;
   }
 
-  async deleteData(slug: string): Promise<boolean | null> {
-    const [result]: any = await pool.query(`DELETE FROM roles WHERE slug = ?`, [slug]);
+  async softdeleteData(slug: string): Promise<Role | null> {
+    const findDataRoles = await this.findDetailData(slug);
+
+    if (!findDataRoles) {
+      return null;
+    }
+
+    await pool.query(`UPDATE roles SET deleted_at = CURRENT_TIMESTAMP WHERE slug = ? `, [slug]);
+    
+    return{
+      id: findDataRoles.id,
+      name: findDataRoles.name,
+      slug: findDataRoles.slug,
+      is_active: findDataRoles.is_active,
+      deleted_at: findDataRoles.deleted_at,
+    };
+  }
+
+  async updateSoftDeleteData(slug: string): Promise<Role | null> {
+
+    const findDataRoles = await this.findDetailData(slug);
+
+    if (!findDataRoles) {
+      return null;
+    }
+
+
+    await pool.query(`UPDATE roles SET deleted_at = NULL WHERE slug = ? `, [slug]);
+
+    return{
+      id: findDataRoles.id,
+      name: findDataRoles.name,
+      slug: findDataRoles.slug,
+      is_active: findDataRoles.is_active,
+      deleted_at: findDataRoles.deleted_at,
+    }
+  }
+
+  async hardDeleteData(slug: string): Promise<boolean | null> {
+    const [result]: any = await pool.query(`DELETE FROM roles WHERE slug = ? `, [slug]);
     return result;
   }
 
