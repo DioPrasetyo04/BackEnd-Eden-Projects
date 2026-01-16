@@ -15,9 +15,16 @@ const port = process.env.EDEN_PORT || 3000;
 
 databaseConfig();
 
+// untuk bodyparser json
 app.use(bodyParser.json());
+
+// untuk form data
 app.use(cors());
+
+// untuk urlencoded
 app.use(express.urlencoded({ extended: true }));
+
+// untuk file public
 app.use(express.static("public"));
 
 app.get("/", (req: Request, res: Response) => {

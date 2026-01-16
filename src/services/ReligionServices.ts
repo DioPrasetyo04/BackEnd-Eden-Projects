@@ -1,6 +1,7 @@
 import { generateSlug } from "../utility/helpers";
 import { IReligionRepositories } from "../Interface/IReligionRepositories";
 import { Religion } from "../models/Religion";
+import { ReligionType } from "../Types/ReligionType";
 
 export class ReligionServices {
   protected religionRepository: IReligionRepositories;
@@ -13,15 +14,15 @@ export class ReligionServices {
     return this.religionRepository.getAll();
   }
 
-  async postData(data: { name: string; is_active: number; photo: string }): Promise<Religion> {
+  async postData(data: ReligionType): Promise<Religion> {
     const { name, is_active, photo } = data;
     const slug = generateSlug(name);
     
     return this.religionRepository.postData({
       name,
-      is_active,
+      is_active: data.is_active ?? 1,
+      photo: data.photo ?? "",
       slug,
-      photo,
     });
   }
 

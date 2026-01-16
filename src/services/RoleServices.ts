@@ -2,6 +2,7 @@ import { generateSlug } from "../utility/helpers";
 import { IRoleRepositories } from "../Interface/IRoleRepositories";
 import { Role } from "../models/Role";
 import { CreateRoleSchema } from "../Schema/roleSchema";
+import { RoleType } from "../Types/RoleType";
 
 export class RoleServices {
   protected roleServices: any;
@@ -14,7 +15,7 @@ export class RoleServices {
     return this.roleServices.getAll();
   }
 
-  async postData(data: { name: string; is_active: number }): Promise<Role> {
+  async postData(data: RoleType): Promise<Role> {
     const { name } = data;
     const slug = generateSlug(name);
     return this.roleServices.postData({
