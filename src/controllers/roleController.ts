@@ -74,6 +74,7 @@ export const postDataRoles = async (req: Request, res: Response) => {
 
     const role = await roleServices.postData({
       name: parsed.data.name,
+      slug: generateSlug(parsed.data.name),
       is_active: parsed.data.is_active ?? 1,
     });
 

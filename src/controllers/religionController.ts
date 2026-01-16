@@ -4,6 +4,7 @@ import { ReligionServices } from "../services/ReligionServices";
 import { createReligionSchema, updateReligionSchema } from "../Schema/religionSchema";
 import fs from "fs";
 import path from "path";
+import { generateSlug } from "../utility/helpers";
 
 const religionRepository = new ReligionRepositories();
 const religionService = new ReligionServices(religionRepository);
@@ -36,7 +37,8 @@ export const createReligion = async (req: Request, res: Response): Promise<any> 
 
     const newReligion = await religionService.postData({
       name,
-      is_active,
+      is_active: validData.data.is_active ?? 1,
+      slug: generateSlug(name),
       photo,
     });
 
