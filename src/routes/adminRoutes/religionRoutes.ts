@@ -10,6 +10,8 @@ import {
   softDeleteReligion,
   updateReligion,
 } from "../../controllers/religionController";
+import { validateRequest } from "../../middlewares/validateRequest";
+import { createReligionSchema, updateReligionSchema } from "../../Schema/religionSchema";
 
 const religionRoutes = Router();
 
@@ -17,9 +19,9 @@ const religionRoutes = Router();
 // const upload = multer({ storage, fileFilter });
 
 religionRoutes.get("/religions", getAllReligions);
-religionRoutes.post("/religions", uploadDynamic.single("photo"), createReligion);
+religionRoutes.post("/religions", uploadDynamic.single("photo"), validateRequest(createReligionSchema), createReligion);
 religionRoutes.get("/religion/:slug", findDetailReligion);
-religionRoutes.put("/religion/:slug", uploadDynamic.single("photo"), updateReligion);
+religionRoutes.put("/religion/:slug", uploadDynamic.single("photo"), validateRequest(updateReligionSchema), updateReligion);
 religionRoutes.delete("/soft-delete/religion/:slug", softDeleteReligion);
 religionRoutes.put("/restore/religion/:slug", restoreReligion);
 religionRoutes.delete("/hard-delete/religion/:slug", hardDeleteReligion);
