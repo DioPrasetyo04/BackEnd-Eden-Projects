@@ -44,4 +44,8 @@ export class UserService {
   async hardDeleteUser(email: string): Promise<boolean | null> {
     return this.$userServices.hardDeleteUser(email);
   }
+
+  async getAllUsersNotDeletedIsDeleted(): Promise<User[] | null> {
+    return this.$userServices.getAllUsersNotDeletedIsDeleted();
+  }
 }

@@ -114,11 +114,8 @@ export const softDeleteUser = async (req: Request, res: Response): Promise<Respo
             return res.json({ status: 400, message: "User already deleted" });
         }
 
-        const user = await userService.softDeleteUser(email);
-        if (!user) {
-            return res.json({ status: 404, message: "User not found" });
-        }
-        return res.json({ status: 200, message: "User deleted successfully", data: user });
+        await userService.softDeleteUser(email);
+        return res.json({ status: 200, message: "User deleted successfully", data: getUser });
     } catch (error) {
         return res.json({ status: 500, message: "Internal server error", data: error });
     }
@@ -127,11 +124,14 @@ export const softDeleteUser = async (req: Request, res: Response): Promise<Respo
 export const restoreSoftDeleteUser = async (req: Request, res: Response): Promise<Response<User>> => {
     const email = req.params.email as string;
     try {
-        const user = await userService.restoreSoftDeleteUser(email);
-        if (!user) {
-            return res.json({ status: 404, data: [], message: "User not found" });
+        await userService.restoreSoftDeleteUser(email);
+
+        const getUser = await userService.findUserByEmail(email);
+
+        if (!getUser) {
+            return res.json({ status: 404, message: "User not found" });
         }
-        return res.json({ status: 200, message: "User restored successfully", data: user });
+        return res.json({ status: 200, message: "User restored successfully", data: getUser });
     } catch (error) {
         return res.json({ status: 500, message: "Internal server error", data: error });
     }
@@ -140,12 +140,23 @@ export const restoreSoftDeleteUser = async (req: Request, res: Response): Promis
 export const hardDeleteUser = async (req: Request, res: Response): Promise<Response<User>> => {
     const email = req.params.email as string;
     try {
-        const user = await userService.hardDeleteUser(email);
-        if (!user) {
-            return res.json({ status: 404, data: [], message: "User not found" });
-        }
-        return res.json({ status: 200, message: "User deleted successfully", data: user });
+        await userService.hardDeleteUser(email);
+
+        return res.json({ status: 200, message: "User deleted successfully" });
     } catch (error) {
         return res.json({ status: 500, message: "Internal server error", data: error });
     }
 }
+
+
+export const getAllUsersNotDeletedIsDeleted = async (req: Request, res: Response): Promise<Response<User[] | null>> => {
+    try {
+        const users = await userService.getAllUsersNotDeletedIsDeleted();
+        if (!users || users.length === 0) {
+            return res.json({ status: 404, data: [], message: "Users not found" });
+        }
+        return res.json({ status: 200, message: "Users fetched successfully", data: users });
+    } catch (error) {
+        return res.json({ status: 500, message: "Internal server error", data: error });
+    }
+};

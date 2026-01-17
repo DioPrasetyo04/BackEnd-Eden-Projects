@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getAllUsers, getAllUsersDeleted, getUserByEmail, hardDeleteUser, postUser, restoreSoftDeleteUser, softDeleteUser, updateUser } from "../../controllers/userController";
+import { getAllUsers, getAllUsersDeleted, getAllUsersNotDeletedIsDeleted, getUserByEmail, hardDeleteUser, postUser, restoreSoftDeleteUser, softDeleteUser, updateUser } from "../../controllers/userController";
 import { uploadDynamic } from "../../utility/multer";
 import { validateRequest } from "../../middlewares/validateRequest";
 import { createUserSchema, updateUserSchema } from "../../Schema/userSchema";
@@ -14,5 +14,6 @@ userRoutes.put("/user/:email", uploadDynamic.single("avatar"), validateRequest(u
 userRoutes.delete("/soft-delete/user/:email", softDeleteUser);
 userRoutes.patch("/restore/user/:email", restoreSoftDeleteUser);
 userRoutes.delete("/hard-delete/user/:email", hardDeleteUser);
+userRoutes.get("/users/notDeleteIsDeleted", getAllUsersNotDeletedIsDeleted);
 
 export default userRoutes;

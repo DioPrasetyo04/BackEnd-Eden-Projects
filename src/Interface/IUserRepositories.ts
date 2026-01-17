@@ -3,7 +3,7 @@ import { User } from "../models/User";
 export interface IUserRepositories {
   getAllUsers(): Promise<User[]>;
   getAllUsersDeleted(): Promise<User[] | null>;
-  // getAllUsersNotDeletedIsDeleted(): Promise<User[]>;
+  getAllUsersNotDeletedIsDeleted(): Promise<User[] | null>;
   // getAllUsersActive(): Promise<User[] | null>;
   // getAllUsersInactive(): Promise<User[] | null>;
   // getAllUsersInActiveIsActive(): Promise<User[]>;
